@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Свободный интернет — без ограничений</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0a0f;
+      --surface: #13131a;
+      --border: #1e1e2e;
+      --accent: #22c55e;
+      --accent-dim: rgba(34,197,94,0.12);
+      --text: #f0f0f5;
+      --muted: #8888aa;
+      --red: #ef4444;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 60px 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -200px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(34,197,94,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-dim);
+      border: 1px solid rgba(34,197,94,0.3);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 100px;
+      margin-bottom: 28px;
+      letter-spacing: 0.02em;
+    }
+
+    .badge::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    h1 {
+      font-size: clamp(36px, 7vw, 72px);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      max-width: 800px;
+      margin-bottom: 20px;
+    }
+
+    h1 span {
+      color: var(--accent);
+    }
+
+    .subtitle {
+      font-size: clamp(16px, 2.5vw, 20px);
+      color: var(--muted);
+      max-width: 520px;
+      margin-bottom: 40px;
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--accent);
+      color: #000;
+      font-size: 17px;
+      font-weight: 700;
+      padding: 16px 32px;
+      border-radius: 12px;
+      text-decoration: none;
+      transition: transform 0.15s, box-shadow 0.15s;
+      box-shadow: 0 0 32px rgba(34,197,94,0.3);
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 48px rgba(34,197,94,0.45);
+    }
+
+    .cta-sub {
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .cta-sub strong {
+      color: var(--accent);
+    }
+
+    /* ALERT BLOCK */
+    .alert-section {
+      padding: 60px 20px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .alert-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--red);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .block-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .block-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--red);
+      padding: 14px 18px;
+      border-radius: 10px;
+      font-size: 15px;
+    }
+
+    .block-item .date {
+      font-size: 12px;
+      color: var(--muted);
+      min-width: 90px;
+    }
+
+    /* HOW IT WORKS */
+    .steps-section {
+      padding: 60px 20px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .step {
+      display: flex;
+      gap: 20px;
+      position: relative;
+    }
+
+    .step:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      left: 19px;
+      top: 44px;
+      width: 2px;
+      height: calc(100% - 8px);
+      background: var(--border);
+    }
+
+    .step-num {
+      width: 40px;
+      height: 40px;
+      min-width: 40px;
+      background: var(--accent-dim);
+      border: 1px solid rgba(34,197,94,0.3);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--accent);
+      z-index: 1;
+    }
+
+    .step-body {
+      padding: 8px 0 32px;
+    }
+
+    .step-body h3 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .step-body p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* FEATURES */
+    .features-section {
+      padding: 60px 20px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 480px) {
+      .features-grid { grid-template-columns: 1fr; }
+    }
+
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .feature-icon {
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+
+    .feature-card h4 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .feature-card p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* FINAL CTA */
+    .final-cta {
+      padding: 80px 20px;
+      text-align: center;
+    }
+
+    .final-cta h2 {
+      font-size: clamp(28px, 5vw, 48px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    .final-cta p {
+      color: var(--muted);
+      margin-bottom: 32px;
+      font-size: 16px;
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 0 20px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px 20px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <section class="hero">
+    <div class="badge">Работает прямо сейчас</div>
+    <h1>Интернет без<br><span>ограничений</span></h1>
+    <p class="subtitle">YouTube, Instagram, Telegram — всё работает как раньше. Быстро, стабильно, анонимно.</p>
+    <a class="cta-btn" href="https://t.me/vpnfortochka_bot?start=telegain_cpc_lead_magnet">
+      🎁 Получить 3 дня бесплатно
+    </a>
+    <p class="cta-sub">Без карты. Просто нажми старт — ключ придёт автоматически</p>
+  </section>
+
+  <hr class="divider">
+
+  <section class="alert-section">
+    <div class="alert-title">⚠ Что уже заблокировали</div>
+    <div class="block-list">
+      <div class="block-item">
+        <span class="date">Ноябрь 2025</span>
+        <span>WhatsApp — замедление и частичная блокировка</span>
+      </div>
+      <div class="block-item">
+        <span class="date">Февраль 2026</span>
+        <span>Telegram — замедление скорости загрузки</span>
+      </div>
+      <div class="block-item">
+        <span class="date">Март 2026</span>
+        <span>Фильмы и музыка — блокировка зарубежных сервисов</span>
+      </div>
+      <div class="block-item">
+        <span class="date">Уже сейчас</span>
+        <span>Instagram, Facebook, часть зарубежных сайтов</span>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section class="steps-section">
+    <div class="section-label">Как подключиться</div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h3>Открой бота в Telegram</h3>
+          <p>Нажми кнопку ниже — откроется чат с ботом</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h3>Нажми Старт</h3>
+          <p>Бот сразу выдаст ключ и 3 дня бесплатного доступа</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h3>Подключись за 2 клика</h3>
+          <p>Всё работает без настроек — YouTube, Telegram, Instagram снова открываются</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section class="features-section">
+    <div class="section-label">Что внутри</div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h4>Максимальная скорость</h4>
+        <p>Обходит глушилки и белые списки РКН</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💻</div>
+        <h4>До 10 устройств</h4>
+        <p>Телефон, ноутбук, планшет — всё сразу</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🌐</div>
+        <h4>Безлимит</h4>
+        <p>Без ограничений по трафику</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔒</div>
+        <h4>Зашифровано</h4>
+        <p>Никто не видит что ты делаешь в сети</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="final-cta">
+    <h2>Попробуй прямо сейчас</h2>
+    <p>3 дня бесплатно. Без карты. Ключ — сразу после старта.</p>
+    <a class="cta-btn" href="https://t.me/vpnfortochka_bot?start=telegain_cpc_lead_magnet">
+      🚀 Открыть в Telegram
+    </a>
+  </section>
+
+  <footer>
+    Работает в России · Обходит блокировки РКН
+  </footer>
+
+</body>
+</html>
